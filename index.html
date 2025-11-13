@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WolfPods</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      color: white;
+      background: url('fundo-lobo.jpg') no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: -1;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(5px);
+      transition: all 0.4s ease;
+      z-index: 10;
+      padding: 10px 0;
+    }
+
+    header.hidden {
+      opacity: 0;
+      transform: translateY(-100%);
+    }
+
+    header img {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: 2px solid #ff0000;
+    }
+
+    h1 {
+      color: #ff0000;
+      text-shadow: 2px 2px 8px black;
+    }
+
+    .catalogo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 0;
+    }
+
+    .produto {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      width: 90%;
+      max-width: 400px;
+      margin: 15px 0;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+      transition: transform 0.3s;
+    }
+
+    .produto:hover { transform: scale(1.03); }
+
+    .produto img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    button {
+      background: #ff0000;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    button:hover { background: #cc0000; }
+
+    #carrinho {
+      margin: 40px auto;
+      background: rgba(255,255,255,0.08);
+      padding: 20px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    input, select {
+      padding: 8px;
+      width: 100%;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 1em;
+    }
+
+    li button {
+      background: none;
+      color: #ff5555;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9em;
+    }
+
+    #instagramBtn {
+      padding: 10px 20px;
+      background-color: #8B0000;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.3s;
+      margin: 20px;
+    }
+    #instagramBtn:hover {
+      background-color: #C13584;
+    }
+  </style>
+</head>
+<body>
+
+<header id="topo">
+  <img src="logo.jpeg" alt="Logo WolfPods">
+  <h1>WolfPods</h1>
+</header>
+
+<div class="catalogo">
+
+  <!-- Produtos -->
+  <div class="produto">
+    <img src="lost mary.jpg" alt="Lost Mary Mixer 30k">
+    <h2>Lost Mary Mixer 30k</h2>
+    <p>R$125</p>
+    <label>Escolha o sabor:</label>
+    <select>
+      <option>Apple Grape</option>
+      <option>Blue Berry Watermelon</option>
+      <option>Blue Razz Ice</option>
+      <option>Cherry Lemon</option>
+      <option>Grapefruit Lemon Lime</option>
+      <option>Mix Mint</option>
+      <option>Orange Strawberry</option>
+      <option>Raspberry Pineapple</option>
+      <option>Watermelon B-Pop</option>
+      <option>Watermelon Ice</option>
+    </select>
+    <button onclick="adicionar(this)">Adicionar ao carrinho</button>
+  </div>
+
+  <div class="produto">
+    <img src="ignite.jpg" alt="Ignite V300">
+    <h2>Ignite V300</h2>
+    <p>R$120</p>
+    <label>Escolha o sabor:</label>
+    <select>
+      <option>Aloe Grape Ice</option>
+      <option>Banana Coconut Water</option>
+      <option>Watermelon Ice</option>
+      <option>Cactus Lime Soda</option>
+      <option>Minty Melon</option>
+      <option>Watermelon Mix</option>
+      <option>Green Apple</option>
+      <option>Dragon Fruit Watermelon</option>
+      <option>Sour Blueberry Ice</option>
+      <option>Banana Ice</option>
+    </select>
+    <button onclick="adicionar(this)">Adicionar ao carrinho</button>
+  </div>
+
+  <div class="produto">
+    <img src="ignite v150.jpg" alt="Ignite V150">
+    <h2>Ignite V150</h2>
+    <p>R$105</p>
+    <label>Escolha o sabor:</label>
+    <select>
+      <option>Berry Blast</option>
+      <option>Blue Dream</option>
+      <option>Blueberry Ice</option>
+      <option>Cherry Banana</option>
+      <option>Icy Mint</option>
+      <option>Peppermint Cream</option>
+      <option>Green Apple</option>
+      <option>Strawberry Kiwi</option>
+      <option>Watermelon Mix</option>
+      <option>Tobacco</option>
+    </select>
+    <button onclick="adicionar(this)">Adicionar ao carrinho</button>
+  </div>
+
+  <div class="produto">
+    <img src="ignite v80.jpg" alt="Ignite V80">
+    <h2>Ignite V80</h2>
+    <p>R$90</p>
+    <label>Escolha o sabor:</label>
+    <select>
+      <option>Banana Cherry</option>
+      <option>Banana Ice</option>
+      <option>Blueberry Ice</option>
+      <option>Cactus</option>
+      <option>Green Apple</option>
+      <option>Strawberry Ice</option>
+      <option>Watermelon Ice</option>
+      <option>Strawberry Kiwi</option>
+      <option>Strawberry Kiwi</option>
+      <option>Blueberry Lemon</option>
+    </select>
+    <button onclick="adicionar(this)">Adicionar ao carrinho</button>
+  </div>
+
+  <div class="produto">
+    <img src="elfbar.jpg" alt="Elfbar 40k">
+    <h2>Elfbar 40k</h2>
+    <p>R$110</p>
+    <label>Escolha o sabor:</label>
+    <select>
+      <option>Blue Razz Ice</option>
+      <option>Miami Mint</option>
+      <option>Watermelon Ice</option>
+      <option>Baja Splash</option>
+      <option>Cherry Fuse</option>
+      <option>Cherry Strazz</option>
+      <option>Mango Magic</option>
+      <option>Scary Berry</option>
+      <option>Sour Apple Ice</option>
+      <option>Sour Lush Gummy</option>
+      <option>Sour Strawberry Dragonfruit</option>
+      <option>Summer Splash</option>
+      <option>Tigers Blood</option>
+    </select>
+    <button onclick="adicionar(this)">Adicionar ao carrinho</button>
+  </div>
+
+  <div class="produto">
+    <img src="elfbar23k.jpg" alt="Elfbar 23k">
+    <h2>Elfbar 23k</h2>
+    <p>R$100</p>
+    <label>Escolha o sabor:</label>
+    <select>
+      <option>Baja Splash</option>
+      <option>Blue Razz Ice</option>
+      <option>Grape Ice</option>
+      <option>Green Apple Ice</option>
+      <option>Kiwi Dragon Fruit</option>
+      <option>Lime Grapefruit Ice</option>
+      <option>Miami Mint</option>
+      <option>Peach Mango Watermelon</option>
+      <option>Sakura Grape</option>
+      <option>Strawberry Banana</option>
+      <option>Sour Strawberry Dragonfruit</option>
+      <option>Strawberry Ice</option>
+      <option>Watermelon Ice</option>
+    </select>
+    <button onclick="adicionar(this)">Adicionar ao carrinho</button>
+  </div>
+
+  <!-- Botão Instagram -->
+  <button id="instagramBtn">Visite nosso Instagram</button>
+
+  </div>
+
+<div id="carrinho">
+  <h2>🛒 Carrinho</h2>
+  <ul id="itens"></ul>
+  <p id="total">Total: R$0</p>
+
+  <input type="text" id="nome" placeholder="Nome completo">
+  <input type="text" id="cep" placeholder="CEP">
+  <input type="text" id="cidade" placeholder="Cidade">
+  <input type="text" id="rua" placeholder="Rua">
+  <input type="text" id="numero" placeholder="Número">
+  <input type="text" id="complemento" placeholder="Complemento (opcional)">
+
+  <button onclick="finalizar()">Finalizar Pedido</button>
+</div>
+
+<script>
+  const instagramURL = "https://www.instagram.com/pedro.dm06/";
+
+  document.getElementById("instagramBtn").addEventListener("click", function() {
+    const width = 500;
+    const height = 600;
+    const left = (screen.width/2)-(width/2);
+    const top = (screen.height/2)-(height/2);
+    window.open(instagramURL, "Instagram", `width=${width},height=${height},top=${top},left=${left}`);
+  });
+
+  let carrinho = [];
+
+  function adicionar(botao) {
+    const produtoDiv = botao.parentElement;
+    const nome = produtoDiv.querySelector('h2').innerText;
+    const preco = parseFloat(produtoDiv.querySelector('p').innerText.replace('R$', ''));
+    const sabor = produtoDiv.querySelector('select').value;
+    carrinho.push({ nome: `${nome} (${sabor})`, preco });
+    atualizarCarrinho();
+  }
+
+  function atualizarCarrinho() {
+    const lista = document.getElementById('itens');
+    let total = 0;
+    lista.innerHTML = '';
+    carrinho.forEach((p, i) => {
+      lista.innerHTML += `<li>${p.nome} - R$${p.preco} <button onclick="remover(${i})">✖</button></li>`;
+      total += p.preco;
+    });
+    document.getElementById('total').innerText = `Total: R$${total + 15} (Frete R$15)`;
+  }
+
+  function remover(i) {
+    carrinho.splice(i, 1);
+    atualizarCarrinho();
+  }
+
+  function finalizar() {
+    const nome = document.getElementById('nome').value;
+    const cep = document.getElementById('cep').value;
+    const cidade = document.getElementById('cidade').value;
+    const rua = document.getElementById('rua').value;
+    const numero = document.getElementById('numero').value;
+    const complemento = document.getElementById('complemento').value;
+
+    if (!nome || !cep || !cidade || !rua || !numero)
+      return alert("Por favor, preencha todos os campos obrigatórios.");
+
+    let msg = `Olá! Meu nome é ${nome}.%0A`;
+    msg += `Endereço: ${rua}, nº ${numero}, ${cidade}.%0A`;
+    if (complemento) msg += `Complemento: ${complemento}.%0A`;
+    msg += `CEP: ${cep}%0A%0APedido:%0A`;
+    carrinho.forEach(p => msg += `- ${p.nome} (R$${p.preco})%0A`);
+    msg += `%0AFrete: R$15%0ATotal: R$${carrinho.reduce((t,p)=>t+p.preco,0)+15}%0AForma de pagamento: Pix`;
+
+    window.open(`https://wa.me/5532999832045?text=${msg}`);
+  }
+
+  let prevScroll = window.scrollY;
+  window.addEventListener('scroll', () => {
+    const currentScroll = window.scrollY;
+    const header = document.getElementById('topo');
+    if (currentScroll > prevScroll) header.classList.add('hidden');
+    else header.classList.remove('hidden');
+    prevScroll = currentScroll;
+  });
+</script>
+
+</body>
+</html>
